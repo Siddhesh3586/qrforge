@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QRForge — QR Code Studio | Scan karo, kaam ho gaya</title>
+<meta name="description" content="QRForge: free QR code studio for links, Wi-Fi, UPI payments, contact cards, email and SMS. Custom colours, poster frames, PNG download, saved history — 100% in your browser, nothing uploaded.">
+<meta property="og:title" content="QRForge — QR Code Studio">
+<meta property="og:description" content="Scan karo, kaam ho gaya. Link, Wi-Fi, UPI, vCard, email aur SMS QR — custom colours, poster download, bilkul private.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://siddhesh3586.github.io/qrforge/">
+<meta name="theme-color" content="#f4eee1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317201a'/%3E%3Crect x='10' y='10' width='18' height='18' rx='3' fill='%23f4eee1'/%3E%3Crect x='15' y='15' width='8' height='8' fill='%230e7c5b'/%3E%3Crect x='36' y='10' width='18' height='18' rx='3' fill='%23f4eee1'/%3E%3Crect x='41' y='15' width='8' height='8' fill='%23e8a13a'/%3E%3Crect x='10' y='36' width='18' height='18' rx='3' fill='%23f4eee1'/%3E%3Crect x='15' y='41' width='8' height='8' fill='%2317201a'/%3E%3Crect x='38' y='38' width='7' height='7' fill='%23f4eee1'/%3E%3Crect x='48' y='48' width='7' height='7' fill='%23f4eee1'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="QRForge home">
+    <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span>QR<b>Forge</b></span>
+  </a>
+  <p class="top-note">100% in-browser · kuch upload nahi hota</p>
+  <button class="ghost-btn" id="printBtn" type="button">🖨 Print poster</button>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow reveal">QR Code Studio</p>
+    <h1 class="reveal">Scan karo,<br><em>kaam ho gaya.</em></h1>
+    <p class="hero-sub reveal">Link, Wi-Fi, UPI payment, contact card, email ya SMS — jo chahiye uska QR banao, rang apne hisaab se rakho, poster download karo. Sab kuch tumhare browser mein banta hai, private aur free.</p>
+    <div class="stats reveal" aria-label="Your QRForge numbers">
+      <div class="stat"><b data-count id="statMade">0</b><span>QR banaye</span></div>
+      <div class="stat"><b data-count id="statDownloads">0</b><span>downloads</span></div>
+      <div class="stat"><b data-count id="statSaved">0</b><span>saved</span></div>
+      <div class="stat"><b>6</b><span>QR types</span></div>
+    </div>
+  </section>
+
+  <section class="studio" aria-label="QR builder">
+    <div class="panel builder reveal">
+      <div class="type-tabs" role="tablist" aria-label="QR type" id="typeTabs">
+        <button type="button" role="tab" data-type="link" aria-selected="true">🔗 Link / Text</button>
+        <button type="button" role="tab" data-type="wifi" aria-selected="false">📶 Wi-Fi</button>
+        <button type="button" role="tab" data-type="upi" aria-selected="false">₹ UPI Pay</button>
+        <button type="button" role="tab" data-type="contact" aria-selected="false">👤 Contact</button>
+        <button type="button" role="tab" data-type="email" aria-selected="false">✉️ Email</button>
+        <button type="button" role="tab" data-type="sms" aria-selected="false">💬 SMS / Call</button>
+      </div>
+
+      <form id="qrForm" novalidate>
+        <div class="fields" data-fields="link">
+          <label>Link ya text
+            <input id="f-link" type="text" inputmode="url" placeholder="siddhesh3586.github.io ya koi bhi text" value="https://siddhesh3586.github.io/" autocomplete="off">
+          </label>
+          <p class="hint">Bina <code>https://</code> ke domain likhoge toh hum khud jod denge.</p>
+        </div>
+
+        <div class="fields" data-fields="wifi" hidden>
+          <label>Wi-Fi naam (SSID)<input id="f-ssid" type="text" placeholder="Ghar_WiFi" autocomplete="off"></label>
+          <div class="row2">
+            <label>Password<input id="f-wpass" type="text" placeholder="wifi ka password" autocomplete="off"></label>
+            <label>Security
+              <select id="f-wsec"><option value="WPA">WPA / WPA2</option><option value="WEP">WEP</option><option value="nopass">Khula (no password)</option></select>
+            </label>
+          </div>
+          <label class="check"><input id="f-whidden" type="checkbox"> Hidden network hai</label>
+          <p class="hint">Guest scan karega, phone khud Wi-Fi se jud jayega — password batane ki jhanjhat khatm.</p>
+        </div>
+
+        <div class="fields" data-fields="upi" hidden>
+          <div class="row2">
+            <label>UPI ID<input id="f-upi" type="text" placeholder="naam@okhdfcbank" autocomplete="off"></label>
+            <label>Naam (payee)<input id="f-upiname" type="text" placeholder="Dukaan / apna naam" autocomplete="off"></label>
+          </div>
+          <div class="row2">
+            <label>Amount ₹ <span class="opt">(optional)</span><input id="f-amount" type="number" min="0" step="0.01" placeholder="Khali = payer bharega"></label>
+            <label>Note <span class="opt">(optional)</span><input id="f-note" type="text" placeholder="Chai ke paise" autocomplete="off"></label>
+          </div>
+          <p class="hint">Amount khali rakho toh har customer apna amount bharega — dukaan counter ke liye best.</p>
+        </div>
+
+        <div class="fields" data-fields="contact" hidden>
+          <div class="row2">
+            <label>Naam<input id="f-cname" type="text" placeholder="Poora naam" autocomplete="off"></label>
+            <label>Phone<input id="f-cphone" type="tel" placeholder="+91 98765 43210" autocomplete="off"></label>
+          </div>
+          <div class="row2">
+            <label>Email <span class="opt">(optional)</span><input id="f-cemail" type="email" placeholder="naam@example.com" autocomplete="off"></label>
+            <label>Company / kaam <span class="opt">(optional)</span><input id="f-corg" type="text" placeholder="Web Developer" autocomplete="off"></label>
+          </div>
+          <label>Website <span class="opt">(optional)</span><input id="f-curl" type="text" inputmode="url" placeholder="https://…" autocomplete="off"></label>
+          <p class="hint">Scan karte hi contact phone mein save ho jayega — visiting card ka digital version.</p>
+        </div>
+
+        <div class="fields" data-fields="email" hidden>
+          <label>Email address<input id="f-email" type="email" placeholder="naam@example.com" autocomplete="off"></label>
+          <label>Subject <span class="opt">(optional)</span><input id="f-subject" type="text" placeholder="Namaste!" autocomplete="off"></label>
+          <label>Message <span class="opt">(optional)</span><textarea id="f-ebody" rows="3" placeholder="Pehle se likha hua message…"></textarea></label>
+        </div>
+
+        <div class="fields" data-fields="sms" hidden>
+          <label>Phone number<input id="f-sphone" type="tel" placeholder="+91 98765 43210" autocomplete="off"></label>
+          <label>Message <span class="opt">(SMS ke liye)</span><textarea id="f-smsg" rows="3" placeholder="Khali rakho toh sirf call wala QR banega"></textarea></label>
+          <p class="hint">Message likha toh SMS khulega, khali rakha toh seedha call.</p>
+        </div>
+
+        <p class="error" id="formError" role="alert" hidden></p>
+
+        <div class="style-grid">
+          <fieldset>
+            <legend>Rang</legend>
+            <div class="swatches" id="swatches" role="group" aria-label="Colour presets"></div>
+            <div class="row2">
+              <label class="color-label">QR rang<input id="fgColor" type="color" value="#17201a"></label>
+              <label class="color-label">Background<input id="bgColor" type="color" value="#ffffff"></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Style</legend>
+            <label>Frame
+              <select id="frameSel">
+                <option value="poster">Poster (caption ke saath)</option>
+                <option value="card">Rounded card</option>
+                <option value="plain">Sirf QR</option>
+              </select>
+            </label>
+            <label>Caption<input id="caption" type="text" maxlength="42" value="Scan karo 📷" autocomplete="off"></label>
+            <div class="row2">
+              <label>Center badge <span class="opt">(1–2 akshar)</span><input id="badge" type="text" maxlength="2" placeholder="—" autocomplete="off"></label>
+              <label>Error correction
+                <select id="eccSel"><option value="M">Medium</option><option value="L">Low (halka)</option><option value="Q">Quartile</option><option value="H">High (badge ke liye)</option></select>
+              </label>
+            </div>
+          </fieldset>
+        </div>
+      </form>
+
+      <div class="presets">
+        <span>Try karo:</span>
+        <button type="button" class="chip" data-preset="portfolio">🌐 Portfolio link</button>
+        <button type="button" class="chip" data-preset="wifi">📶 Sample Wi-Fi</button>
+        <button type="button" class="chip" data-preset="upi">₹ Sample UPI</button>
+        <button type="button" class="chip" data-preset="contact">👤 Sample contact</button>
+      </div>
+      <p class="sample-note">Sample presets sirf demo ke liye hain — apna asli data daal ke hi QR use karo.</p>
+    </div>
+
+    <div class="panel preview-panel reveal">
+      <div class="poster frame-poster" id="poster">
+        <div class="qr-box" id="qrBox" aria-label="QR code preview">
+          <div id="qrCode"></div>
+          <span class="qr-badge" id="qrBadge" hidden></span>
+        </div>
+        <p class="poster-caption" id="posterCaption">Scan karo 📷</p>
+        <p class="poster-sub" id="posterSub">Link / Text QR</p>
+      </div>
+
+      <div class="density" aria-label="QR density">
+        <div class="density-head"><span>QR density</span><b id="densityLabel">—</b></div>
+        <div class="density-track"><div class="density-fill" id="densityFill"></div></div>
+        <p class="hint" id="densityHint">Data jitna kam, QR utna saaf scan hoga.</p>
+      </div>
+
+      <details class="payload-wrap">
+        <summary>QR ke andar kya hai? (payload dekho)</summary>
+        <code id="payloadText">—</code>
+      </details>
+
+      <div class="actions">
+        <button class="primary-btn" id="downloadBtn" type="button">⬇ PNG download</button>
+        <button class="ghost-btn" id="copyBtn" type="button">Payload copy</button>
+        <button class="ghost-btn" id="saveBtn" type="button">★ Save karo</button>
+      </div>
+      <label class="size-label">Download size
+        <select id="sizeSel"><option value="512">512 × 512</option><option value="1024" selected>1024 × 1024</option><option value="2048">2048 × 2048 (print)</option></select>
+      </label>
+    </div>
+  </section>
+
+  <section class="panel history reveal" aria-label="Saved QR codes">
+    <div class="section-head">
+      <div>
+        <h2>Saved QR codes</h2>
+        <p>Tumhare saved QR yahin browser mein rehte hain. Tap karo, wapas builder mein aa jayega.</p>
+      </div>
+      <button class="ghost-btn danger" id="clearHistory" type="button" hidden>Sab hatao</button>
+    </div>
+    <div class="history-grid" id="historyGrid"></div>
+    <div class="empty" id="historyEmpty">
+      <span aria-hidden="true">▦</span>
+      <p><b>Abhi kuch saved nahi hai.</b><br>QR banao aur “★ Save karo” dabao — yahan dikhega.</p>
+    </div>
+  </section>
+
+  <section class="tips reveal" aria-label="Scan tips">
+    <article><span>📏</span><h3>Size sahi rakho</h3><p>Print ke liye kam se kam 2 × 2 cm. Door se scan karwana hai toh QR bada rakho.</p></article>
+    <article><span>◐</span><h3>Contrast pakka</h3><p>Gehra QR, halka background — ulta karoge toh kai scanner fail ho jate hain.</p></article>
+    <article><span>🧪</span><h3>Pehle test karo</h3><p>Poster lagane se pehle apne phone se scan karke dekho. 10 second ka kaam, badi bachat.</p></article>
+    <article><span>🔒</span><h3>Private by design</h3><p>Wi-Fi password aur UPI ID yahan se kahin nahi jate — QR tumhare browser mein banta hai.</p></article>
+  </section>
+</main>
+
+<footer>
+  <p><strong>QRForge</strong> — scan karo, kaam ho gaya. QR generation in-browser hota hai; saved list sirf isi browser ke localStorage mein rehti hai.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="script.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script defer src="gsap-enhance.js"></script>
+</body>
+</html>
